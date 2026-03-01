@@ -21,6 +21,10 @@ public class TaskService {
         Task task = new Task(title, description, TaskStatus.TODO);
         return repository.save(task);
     }
+    // 🔹 0.1.0
+    public List<Task> listTasks() {
+        return repository.findAll();
+    }
 
 
 }
