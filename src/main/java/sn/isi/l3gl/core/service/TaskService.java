@@ -39,4 +39,6 @@ public class TaskService {
     public long countCompletedTasks() {
         return repository.countByStatus(TaskStatus.DONE);
     }
+
+
 }
