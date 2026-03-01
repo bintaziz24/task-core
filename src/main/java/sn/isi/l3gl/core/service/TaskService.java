@@ -32,6 +32,10 @@ public class TaskService {
         task.setStatus(newStatus);
         return repository.save(task);
     }
+    // 🔹 0.3.0
+    public long countCompletedTasks() {
+        return repository.countByStatus(TaskStatus.DONE);
+    }
 
 
 }
