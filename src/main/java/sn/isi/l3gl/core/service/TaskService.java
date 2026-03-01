@@ -25,6 +25,13 @@ public class TaskService {
     public List<Task> listTasks() {
         return repository.findAll();
     }
+    // 🔹 0.2.0
+    public Task updateStatus(Long id, TaskStatus newStatus) {
+        Task task = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Task non trouvée avec id " + id));
+        task.setStatus(newStatus);
+        return repository.save(task);
+    }
 
 
 }
