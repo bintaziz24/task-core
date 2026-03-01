@@ -22,23 +22,5 @@ public class TaskService {
         return repository.save(task);
     }
 
-    // 🔹 0.1.0
-    public List<Task> listTasks() {
-        return repository.findAll();
-    }
-
-    // 🔹 0.2.0
-    public Task updateStatus(Long id, TaskStatus newStatus) {
-        Task task = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Task non trouvée avec id " + id));
-        task.setStatus(newStatus);
-        return repository.save(task);
-    }
-
-    // 🔹 0.3.0
-    public long countCompletedTasks() {
-        return repository.countByStatus(TaskStatus.DONE);
-    }
-
 
 }
